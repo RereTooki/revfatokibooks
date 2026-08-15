@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --color-ink: #0b1c2c;
+  --color-paper: #f8f5ed;
+  --color-parchment: #eee5d4;
+  --color-gold: #b9893d;
+  --color-gold-light: #d8bb7d;
+  --color-emerald: #195545;
+  --color-rust: #a3482e;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-paper);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  color: var(--color-ink);
+  background: var(--color-gold-light);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(11, 28, 44, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 28, 44, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 76% 34%, rgba(185, 137, 61, 0.16), transparent 27%);
+  background-size: 80px 80px, 80px 80px, auto;
+}
+
+.hero-copy {
+  animation: rise-in 0.85s both cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-books::before {
+  content: '';
+  position: absolute;
+  inset: 9% 7% 5% 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(185, 137, 61, 0.24), rgba(25, 85, 69, 0.07) 45%, transparent 70%);
+  filter: blur(16px);
+}
+
+.hero-book {
+  width: 32%;
+  aspect-ratio: 433 / 577;
+  overflow: hidden;
+  background: #080d12;
+  border-radius: 3px;
+  box-shadow: 0 32px 45px rgba(11, 28, 44, 0.3);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  animation: book-in 0.9s both cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-book:hover {
+  z-index: 25;
+  filter: saturate(1.08);
+}
+
+.hero-book-1 {
+  left: 33%;
+  top: 10%;
+  z-index: 20;
+  transform: rotate(-1deg);
+  animation-delay: 0.2s;
+}
+
+.hero-book-1:hover {
+  transform: translateY(-16px) rotate(-1deg);
+}
+
+.hero-book-2 {
+  right: 5%;
+  top: 20%;
+  z-index: 14;
+  transform: rotate(8deg);
+  animation-delay: 0.32s;
+}
+
+.hero-book-2:hover {
+  transform: translateY(-16px) rotate(5deg);
+}
+
+.hero-book-3 {
+  left: 5%;
+  top: 23%;
+  z-index: 12;
+  transform: rotate(-10deg);
+  animation-delay: 0.44s;
+}
+
+.hero-book-3:hover {
+  transform: translateY(-16px) rotate(-6deg);
+}
+
+.hero-book-4 {
+  right: 21%;
+  bottom: 4%;
+  z-index: 18;
+  transform: rotate(5deg);
+  animation-delay: 0.56s;
+}
+
+.hero-book-4:hover {
+  transform: translateY(-16px) rotate(2deg);
+}
+
+.book-cover-shadow {
+  filter: drop-shadow(0 22px 22px rgba(0, 0, 0, 0.28));
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -8px;
+  height: 2px;
+  background: var(--color-gold);
+  transition: right 0.25s ease;
+}
+
+.nav-link:hover::after {
+  right: 0;
+}
+
+.modal-enter {
+  animation: modal-in 0.36s both cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cover-swap {
+  animation: cover-swap 0.28s both ease-out;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes book-in {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cover-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px) rotateY(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-book {
+    width: 39%;
+  }
+
+  .hero-book-1 {
+    left: 30%;
+  }
+
+  .hero-book-2 {
+    right: 0;
+  }
+
+  .hero-book-3 {
+    left: 0;
+  }
+
+  .hero-book-4 {
+    right: 18%;
+    bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
